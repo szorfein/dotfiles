@@ -18,3 +18,7 @@ convert_img() {
 for img in $IMGS; do
     convert_img "$img"
 done
+
+# For otter-launcher, only for the current theme
+img="$(grep theme-bg ~/.config/sway/theme | awk '{print $3}' | sed s:~/images/::)"
+magick "$IMGS_DIR/$img" -gravity Center -crop 1000x250+0+0 +repage /tmp/otter-launcher.jpg
