@@ -1,6 +1,6 @@
 # Changelog
 
-## v5.42.0 - Familiar - Nov. 18 2026
+## v5.42.5 - Familiar - Nov. 18 2026
 
 - New theme
 - Change Reaver by the new faster [Ryvst](https://github.com/szorfein/ryvst)
@@ -17,6 +17,7 @@
 
 ### Otter-launcher
 
+- Update to the last version `> 0.8`, otter-launcher use ratatui.
 - Add prefix 'vol' which open wiremix
 
 ### Eww

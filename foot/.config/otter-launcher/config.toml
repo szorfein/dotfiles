@@ -20,50 +20,61 @@
 # https://github.com/Biont/sway-launcher-desktop
 
 [general]
-default_module = "dd" # module to run when no prefix is matched
+height = 13 # the total lines that otter-launcher should occupy; 0 to be fullscreen
 empty_module = "app" # run with an empty prompt
+default_module = "dd" # module to run when no prefix is matched
+alternative_module = "" # module to run with alt+enter
 exec_cmd = "sh -c" # exec command of your shell
-# for example: "bach -c" for bash; "zsh -c" for zsh; also accept wm commands like "hyprctl dispatch exec"
-vi_mode = true # set true to use vi keybinds, false emacs keybinds
-esc_to_abort = true # useful for vi users
+vi_mode = false # set true to use vi keybinds, false emacs keybinds. Quit with Esc works only on Emacs
 cheatsheet_entry = "?" # when prompted, will show a list of configured modules
 cheatsheet_viewer = "less -R; clear" # command to show cheatsheet; through piping stdout
-clear_screen_after_execution = false
-loop_mode = false # don't quit after executing a module, useful with scratchpads
 external_editor = "nvim" # if set, press ctrl+x ctrl+ee (or v in vi normal mode) to edit prompt in the specified program
-delay_startup = 0 # sometimes the otter runs too fast even before the terminal window is ready; this slows it down by milliseconds; useful when chafa image is skewed
-#callback = "" # if set, will run after module execution; for example, calling swaymsg to adjust window size
 
 # ANSI color codes are allowed. However, \x1b should be replaced with \u001B, because the rust toml crate cannot read \x as an escaped character
 [interface]
-header_cmd = """
-img=$(grep theme-bg ~/.config/sway/theme | awk '{print $3}' | sed s:~/images/::)
-chafa --align center -O 9 -f symbols --fit-width /tmp/$img 2>/dev/null &
-wait
-"""
-header_cmd_trimmed_lines = 1
-#header = """  \u001B[34;1m  >\u001B[0m $USER@$(echo $HOSTNAME)              \u001B[31m\u001B[0m $(cat /proc/loadavg | cut -d ' ' -f 1)  \u001B[33m󰍛\u001B[0m $(free -h | awk 'FNR == 2 {print $3}' | sed 's/i//')\n     \u001B[34;1m>\u001B[0;1m """
-header = """  \u001B[34;1m  󱎘 \u001B[0m $USER@$(echo $HOSTNAME)          \u001B[31m\u001B[0m $(cat /proc/loadavg | cut -d ' ' -f 1)  \u001B[33m󰍛\u001B[0m $(free -h | awk 'FNR == 2 {print $3}')\n    \u001B[34;1m󱎘 \u001B[0;1m """
+header = """
+$(
+load=$(awk 'NR == 1 {print $1}' /proc/loadavg)
+mem=$(free -h | awk 'NR == 2 {print $3}' | sed 's/Gi/0/')
+left="$USER@$HOSTNAME"
+left="  > $left"
+right="> $load  > $mem"
+gap=$(( COLUMNS - ${#left} - ${#right} ))
+(( gap < 0 )) && gap=0
+printf '\x1b[34;1m   \x1b[0m%s@%s%*s\x1b[31;1m \x1b[0m%s  \x1b[33;1m \x1b[0m%s' "$USER" "$HOSTNAME" "$gap" '' "$load" "$mem")"""
+prompt_sign = "    "
+prompt_sign_color = "blue"
+padding = [0, 1, 0, 1]
+indicator_bare = "$ "
+indicator_args = "^ "
+placeholder = "type and search..."
+placeholder_color = "gray"
+suggestion_mode = "list" # available options: list, hint
+suggestion_position = "bottom" # to the input field; options: top, bottom
+prefix_color = "yellow"
+prefix_padding = 4 # pad with spaces to have uniformed width
+description_color = "reset"
+selection_prefix = "▌ " # shown for the selected
+selection_prefix_color = "red"
+inverse_selection = false
 list_prefix = "       "
-selection_prefix = "     \u001B[31;1m> "
-place_holder = "type and search..."
-default_module_message = """
-       \u001B[35msearch\u001B[0m on the internet"""
-suggestion_mode = "list"
-suggestion_lines = 3
-prefix_padding = 3
-prefix_color = "\u001B[33m"
-description_color = "\u001B[39m"
-place_holder_color = "\u001B[90m"
-hint_color = "\u001B[90m"
+list_prefix_color = "reset"
+#indicator_args = "" # shown for modules taking arguments
+#indicator_bare = "" # for those not taking arguments
+indicator_color = "red"
+scrollbar = true
+# options for separator
+separator = true # draw a line between intput field and suggestion list; only affect list mode
+separator_label = "  otter "
+separator_color = "darkgray"
 
-[overlay]
-overlay_cmd = ""
-overlay_trimmed_lines = 0 # remove trailing lines from overlay_cmd output
-overlay_height = 0 # set overlay size; 0 to be auto; 1 is one line, 2 two lines, etc; kitty & sixel image size can be determined automatically; others should be set mannually; try modify this whenever you meet issues releated to image height
-move_overlay_right = 2 # move the overlay layer around for theming
-move_overlay_down = 2
-# modules are defined as followed
+# chafa load faster than kitty
+[image]
+format = "chafa" # graphics protocols to use; options: kitty, sixel, iterm2, symbol
+path = "/tmp/otter-launcher.jpg" # path to the image file
+width = 5 # the size of image; count columns for horizontal layout, lines for vertical layout
+position = "top" # image placement; options: left, right, top, bottom
+padding = [0, 0, 0, 1] # [top, right, down, left]
 
 [[modules]]
 description = "Search on duckduckgo"

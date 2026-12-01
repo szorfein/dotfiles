@@ -2,7 +2,7 @@
 MY_PATH="$HOME/bin"
 
 # https://wiki.archlinux.org/title/Ruby#Setup
-if hash ruby 2>/dev/null ; then
+if hash ruby 2> /dev/null; then
   export GEM_HOME="$(ruby -e 'puts Gem.user_dir')"
   MY_PATH="$MY_PATH:$GEM_HOME/bin"
 fi
@@ -16,14 +16,14 @@ MY_PATH="$MY_PATH:$HOME/.npm/bin"
 export npm_config_prefix="$HOME/.npm"
 
 # pnpm configuration
-if command -v pnpm >/dev/null 2>&1; then
+if command -v pnpm > /dev/null 2>&1; then
     export PNPM_HOME="$HOME/.local/share/pnpm"
     MY_PATH="$MY_PATH:$HOME/.local/share/pnpm/bin"
 fi
 
 # Doom Emacs
 # https://github.com/doomemacs/doomemacs#install
-if [ -d $HOME/.config/emacs/bin ] ; then
+if [ -d $HOME/.config/emacs/bin ]; then
    MY_PATH="$MY_PATH:$HOME/.config/emacs/bin"
 fi
 
@@ -31,7 +31,7 @@ fi
 [ -d "$HOME/.turso" ] && MY_PATH="$MY_PATH:$HOME/.turso"
 
 # if Go
-if command -v go >/dev/null 2>&1; then
+if command -v go > /dev/null 2>&1; then
     export GOBIN=$(go env GOPATH)/bin
     MY_PATH="$MY_PATH:$(go env GOBIN):$(go env GOPATH)/bin"
 fi
@@ -68,9 +68,6 @@ export MUSIC_DIR="$HOME/musics"
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME"/.oh-my-zsh
-
-# Ansible
-export ANSIBLE_CONFIG="$HOME"/.config/ansible/ansible.cfg
 
 # Proxy
 #export http_proxy="http://127.0.0.1:45411"
@@ -110,4 +107,3 @@ export ANSIBLE_CONFIG="$HOME"/.config/ansible/ansible.cfg
 
 # If jekyll, mkdir -p ~/.gems/bin
 # export GEM_PATH=/home/izsha/.gems:/usr/lib64/ruby/gems/2.3.0/gems/
-

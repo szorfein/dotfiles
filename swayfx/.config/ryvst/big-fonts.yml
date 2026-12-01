@@ -1,4 +1,4 @@
-every_time: 168h
+every_time: 336h
 execute: fc-cache -f
 tasks:
   - name: iosevka.tar.xz
