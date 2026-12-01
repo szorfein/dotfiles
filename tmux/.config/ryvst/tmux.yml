@@ -1,5 +1,5 @@
 ---
-every_time: 5m
+every_time: 48h
 tasks:
   - name: catppuccin-tmux.zip
     url: https://github.com/catppuccin/tmux/archive/refs/heads/main.zip
